@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Viewer</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f2f2f2; }
+        button { padding: 10px 20px; margin: 10px 0; background: #4a6cf7; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Database Viewer</h1>
+    <button onclick="loadData()">Refresh Data</button>
+    <div id="data"></div>
+
+    <script>
+        async function loadData() {
+            const response = await fetch('/api/users');
+            const users = await response.json();
+            
+            let html = '<h2>Users Data</h2><table><tr><th>ID</th><th>Username</th><th>Points</th><th>Completed Topics</th><th>Quiz Results</th></tr>';
+            
+            users.forEach(user => {
+                const completed = JSON.parse(user.completed || '[]');
+                const quizPassed = JSON.parse(user.quiz_passed || '{}');
+                
+                html += `<tr>
+                    <td>${user.id}</td>
+                    <td>${user.username}</td>
+                    <td>${user.points}</td>
+                    <td>${completed.join(', ') || 'None'}</td>
+                    <td>${Object.keys(quizPassed).filter(k => quizPassed[k]).join(', ') || 'None'}</td>
+                </tr>`;
+            });
+            
+            html += '</table>';
+            document.getElementById('data').innerHTML = html;
+        }
+        
+        loadData();
+    </script>
+</body>
+</html>

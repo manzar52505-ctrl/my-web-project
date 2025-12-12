@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Fundamentals Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">Mahir Web Fundamentals Explorer</div>
+    
+    <div class="stats" id="stats">
+        Points: 0 | Beginner
+        <br>
+        <button class="restart-btn" onclick="restartApp()">🔄 Restart</button>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h3>Topics</h3>
+            <div class="topic" data-topic="internet" onclick="loadTopic('internet')">How the Web Works</div>
+            <div class="topic" data-topic="html" onclick="loadTopic('html')">HTML (Structure)</div>
+            <div class="topic" data-topic="css" onclick="loadTopic('css')">CSS (Style)</div>
+            <div class="topic" data-topic="js" onclick="loadTopic('js')">JavaScript (Logic)</div>
+            <div class="topic" data-topic="api" onclick="loadTopic('api')">APIs & Databases</div>
+        </div>
+        
+        <div class="content" id="content">
+            <h1>Welcome to Web Fundamentals Explorer</h1>
+            <p>Select a topic from the sidebar to start learning web development fundamentals.</p>
+        </div>
+    </div>
+    
+    <div id="reward" class="reward">
+        <h2>Congratulations!</h2>
+        <p>You completed a topic and earned 10 points!</p>
+        <button onclick="closeReward()">Continue Learning</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
